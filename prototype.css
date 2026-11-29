@@ -89,7 +89,22 @@ body {
   top: clamp(-110px, calc(-5vh - 50px), -80px);
 }
 
-/* The key is drawn in CSS because tile_0117 is not present in the images folder. */
+.letter-g {
+  position: absolute;
+  z-index: 0;
+  width: 40px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: #6b4236;
+  font-family: "Silkscreen", monospace;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 1px 1px #f3b746;
+  pointer-events: none;
+}
+
 .key {
   position: absolute;
   z-index: 0;
@@ -103,6 +118,7 @@ body {
 }
 
 .key.is-revealed {
+  z-index: 2;
   pointer-events: auto;
 }
 
@@ -115,6 +131,12 @@ body {
   z-index: 2;
 }
 
+.key.is-used .key-shaft,
+.key.is-used .key-tooth {
+  display: none;
+}
+
+  /* Key Drawing */
 .key-ring {
   position: absolute;
   left: 0;
@@ -150,19 +172,45 @@ body {
 .door {
   position: absolute;
   z-index: 1;
-  top: 0;
-  left: 50%;
-  width: clamp(100px, 19vw, 190px);
-  height: 20px;
-  transform: translateX(-50%);
+  bottom: 40px;
+  right: 0;
+  width: 112px;
+  height: 190px;
+}
+
+/*dooway and door frame */
+.doorway {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 3px solid #6b4236;
+  background: url("images/red-brick-wall.jpg") center / cover no-repeat;
+}
+
+.door-letter {
+  position: absolute;
+  top: 50%;
+  left: 40%;
+  color: #f3b746;
+  font-family: "Silkscreen", monospace;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 2px 2px #6b4236;
+  transform: translate(-50%, -50%);
+  visibility: hidden;
+}
+
+.door.is-open .door-letter {
+  visibility: visible;
 }
 
 .door-frame {
   position: absolute;
   inset: 0;
-  padding: 3px;
-  border: 2px solid #6b4236;
-  background: #332b35;
+  z-index: 1;
+  border: 6px solid #6b4236;
+  background: transparent;
 }
 
 .door-panel {
@@ -171,13 +219,13 @@ body {
   height: 100%;
   border: 2px solid #6b4236;
   background: #a9604d;
-  transform-origin: top left;
+  transform-origin: right center;
   transition: transform 450ms ease;
 }
 
 .door-knob {
   position: absolute;
-  right: 10%;
+  left: 10%;
   top: 50%;
   width: 5px;
   height: 5px;
@@ -187,7 +235,7 @@ body {
 }
 
 .door.is-open .door-panel {
-  transform: perspective(300px) rotateX(75deg);
+  transform: perspective(300px) rotateY(75deg);
 }
 
 /* Couch and the cat's arm sit in the lower-left corner of the artwork. */
@@ -258,7 +306,8 @@ body {
 }
 
 .couch:hover .cat-arm,
-.couch:focus-within .cat-arm {
+.couch:focus-within .cat-arm,
+.couch.is-key-hovered .cat-arm {
   transform: scaleY(1);
 }
 

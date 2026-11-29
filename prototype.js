@@ -1,76 +1,181 @@
 const painting = document.querySelector(".painting");
 const box = document.querySelector(".middle-box");
 const key = document.querySelector(".key");
+const letterG = document.querySelector(".letter-g");
 const door = document.querySelector(".door");
+const couch = document.querySelector(".couch");
 
+const KEY_GRAVITY = 1400;
+const MAX_GRAVITY_STEP = 0.032;
+const PAINTING_DROP_PROGRESS = [0.05, 0.1, 0.15, 1];
 let keyDragOffsetX = 0;
 let keyDragOffsetY = 0;
+let keyVelocityY = 0;
+let lastPhysicsTime = 0;
+let physicsFrame = 0;
 
+// --- Key Code ---
+
+// Keep the key within the box's bounds, even if the box is resized.
+function clampKeyPosition(left, top) {
+  const maxLeft = Math.max(0, box.clientWidth - key.offsetWidth);
+  const maxTop = Math.max(0, box.clientHeight - key.offsetHeight);
+  key.style.left = `${Math.max(0, Math.min(left, maxLeft))}px`;
+  key.style.top = `${Math.max(0, Math.min(top, maxTop))}px`;
+}
+
+// Gravity for key becasue it feels cooler
+// i regret nothing... ok i do
+function stepKeyGravity(now) {
+  physicsFrame = 0;
+  if (!key.classList.contains("is-revealed")
+    || !key.classList.contains("is-detached")
+    || key.classList.contains("is-dragging")) return;
+
+  const elapsed = Math.min((now - lastPhysicsTime) / 1000, MAX_GRAVITY_STEP);
+  lastPhysicsTime = now;
+  keyVelocityY += KEY_GRAVITY * elapsed;
+
+  const top = Number.parseFloat(key.style.top) || 0;
+  const floor = Math.max(0, box.clientHeight - key.offsetHeight);
+  const nextTop = top + keyVelocityY * elapsed;
+  if (nextTop >= floor) {
+    key.style.top = `${floor}px`;
+    keyVelocityY = 0;
+    return;
+  }
+
+  key.style.top = `${nextTop}px`;
+  physicsFrame = window.requestAnimationFrame(stepKeyGravity);
+}
+
+function startKeyGravity() {
+  if (!key.classList.contains("is-detached")
+    || key.classList.contains("is-dragging")
+    || physicsFrame) return;
+
+  lastPhysicsTime = performance.now();
+  physicsFrame = window.requestAnimationFrame(stepKeyGravity);
+}
+
+// Place the key behind the painting no matter the size of the box or painting. This is called once on page load and again whenever the window is resized.
+// we were having issues with the key being in the wrong place when the window was resized, so this is a fix for that.
 function updateKeyVisibility() {
   const paintingBounds = painting.getBoundingClientRect();
-  const keyBounds = key.getBoundingClientRect();
-  const covered = paintingBounds.left < keyBounds.right
-    && paintingBounds.right > keyBounds.left
-    && paintingBounds.top < keyBounds.bottom
-    && paintingBounds.bottom > keyBounds.top;
-
-  key.classList.toggle("is-revealed", !covered);
+  const letterBounds = letterG.getBoundingClientRect();
+  const revealed = paintingBounds.right <= letterBounds.left
+    || paintingBounds.left >= letterBounds.right
+    || paintingBounds.bottom <= letterBounds.top
+    || paintingBounds.top >= letterBounds.bottom;
+  key.classList.toggle("is-revealed", revealed);
+  if (revealed && key.classList.contains("is-detached")) startKeyGravity();
 }
 
 function placeKeyBehindPainting() {
   const boxBounds = box.getBoundingClientRect();
   const paintingBounds = painting.getBoundingClientRect();
-  key.style.left = `${paintingBounds.left + (paintingBounds.width - key.offsetWidth) / 2 - boxBounds.left}px`;
-  key.style.top = `${paintingBounds.top + (paintingBounds.height - key.offsetHeight) / 2 - boxBounds.top}px`;
+  clampKeyPosition(
+    paintingBounds.left + (paintingBounds.width - key.offsetWidth) / 2 - boxBounds.left - box.clientLeft,
+    paintingBounds.top + (paintingBounds.height - key.offsetHeight) / 2 - boxBounds.top - box.clientTop
+  );
+  letterG.style.left = `${paintingBounds.left + (paintingBounds.width - letterG.offsetWidth) / 2 - boxBounds.left - box.clientLeft}px`;
+  letterG.style.top = `${paintingBounds.top + 4 - boxBounds.top - box.clientTop}px`;
 }
 
-key.addEventListener("pointerdown", (event) => {
+// Reuse this check for other drop targets, such as the cat's hand for the ring. 
+// trying to help make this more readable for future me and teammates
+function isElementCenterInsideTarget(element, target) {
+  const elementBounds = element.getBoundingClientRect();
+  const targetBounds = target.getBoundingClientRect();
+  const centerX = elementBounds.left + elementBounds.width / 2;
+  const centerY = elementBounds.top + elementBounds.height / 2;
+
+  return centerX >= targetBounds.left
+    && centerX <= targetBounds.right
+    && centerY >= targetBounds.top
+    && centerY <= targetBounds.bottom;
+}
+
+function updateCatArmHover() {
+  const draggingOverCouch = key.classList.contains("is-dragging")
+    && isElementCenterInsideTarget(key, couch);
+  couch.classList.toggle("is-key-hovered", draggingOverCouch);
+}
+
+function openDoorWithKey() {
+  key.classList.add("is-used");
+  key.setAttribute("aria-label", "Ring");
+  door.classList.add("is-open");
+  door.setAttribute("aria-label", "Open door showing a brick wall with the letter T");
+}
+
+// Change keys state to detached and start gravity when the key is dragged. This is called on pointerdown.
+function startKeyDrag(event) {
   if (!key.classList.contains("is-revealed")) return;
 
   event.preventDefault();
   const bounds = key.getBoundingClientRect();
   keyDragOffsetX = event.clientX - bounds.left;
   keyDragOffsetY = event.clientY - bounds.top;
+  key.classList.add("is-detached"); // need this so gravity isnt active until off the G hook
+  key.setAttribute("aria-label", "Detached key");
+  if (physicsFrame) {
+    window.cancelAnimationFrame(physicsFrame);
+    physicsFrame = 0;
+  }
+  keyVelocityY = 0;
   key.classList.add("is-dragging");
   key.setPointerCapture(event.pointerId);
-});
+  updateCatArmHover();
+}
 
-key.addEventListener("pointermove", (event) => {
+// Move the key during a drag operation.
+function moveKey(event) {
   if (!key.classList.contains("is-dragging")) return;
 
   const boxBounds = box.getBoundingClientRect();
-  key.style.left = `${event.clientX - boxBounds.left - keyDragOffsetX}px`;
-  key.style.top = `${event.clientY - boxBounds.top - keyDragOffsetY}px`;
-});
-
-key.addEventListener("pointerup", (event) => {
+  clampKeyPosition(
+    event.clientX - boxBounds.left - box.clientLeft - keyDragOffsetX,
+    event.clientY - boxBounds.top - box.clientTop - keyDragOffsetY
+  );
+  updateCatArmHover();
+}
+// End the drag operation and check if the key is over the door. If so, open the door.
+function finishKeyDrag() {
   if (!key.classList.contains("is-dragging")) return;
 
   key.classList.remove("is-dragging");
-  const doorBounds = door.getBoundingClientRect();
-  const keyBounds = key.getBoundingClientRect();
-  const keyCenterX = keyBounds.left + keyBounds.width / 2;
-  const keyCenterY = keyBounds.top + keyBounds.height / 2;
-
-  if (keyCenterX >= doorBounds.left && keyCenterX <= doorBounds.right
-    && keyCenterY >= doorBounds.top && keyCenterY <= doorBounds.bottom) {
-    key.classList.add("is-used");
-    door.classList.add("is-open");
+  updateCatArmHover();
+  if (isElementCenterInsideTarget(key, door)){
+    openDoorWithKey();
   }
-});
+  startKeyGravity();
+}
 
-key.addEventListener("pointercancel", () => key.classList.remove("is-dragging"));
+// Cancel the drag operation if the pointer is canceled 
+function cancelKeyDrag() {
+  key.classList.remove("is-dragging");
+  updateCatArmHover();
+  startKeyGravity();
+}
+
+// reference functions for pointer events
+key.addEventListener("pointerdown", startKeyDrag);
+key.addEventListener("pointermove", moveKey);
+key.addEventListener("pointerup", finishKeyDrag);
+key.addEventListener("pointercancel", cancelKeyDrag);
+
+// --------End of Key Code FINALLY--------
+
+// --- Painting Code ---
 
 let clickCount = 0;
 let fallDistance = 0;
 let totalFallDistance = 0;
 let fallAnimation;
 
-// Each click moves the painting a little farther; click four drops it to the bottom.
 painting.addEventListener("click", () => {
-  if (clickCount >= 4) {
-    return;
-  }
+  if (clickCount >= PAINTING_DROP_PROGRESS.length) return;
 
   clickCount += 1;
 
@@ -83,11 +188,7 @@ painting.addEventListener("click", () => {
   }
 
   const startDistance = fallDistance;
-  if (clickCount === 4) {
-    fallDistance = totalFallDistance;
-  } else {
-    fallDistance = totalFallDistance * clickCount * 0.05;
-  }
+  fallDistance = totalFallDistance * PAINTING_DROP_PROGRESS[clickCount - 1];
 
   if (fallAnimation) {
     // Stop any previous motion before starting the next click's animation.
@@ -120,10 +221,15 @@ painting.addEventListener("click", () => {
   fallAnimation.addEventListener("finish", updateKeyVisibility, { once: true });
 });
 
+//--------------
+
+
 placeKeyBehindPainting();
 updateKeyVisibility();
 
-// phone code
+
+
+// --- Phone code ---
 let letterkeys = {
   key: [
     "key1",
@@ -167,7 +273,7 @@ let letterkeys = {
 
   message: [
     "Wow! You found the test code! :3",
-    "YOU WIN!"
+    "YOU'RE FREE!"
   ]
   
 
@@ -289,7 +395,7 @@ $(".phone-icon:nth-of-type(1)").click(function(){
     let code = space[0] + space[1] + space[2] + space[3];
     let codeindex = arrayCheck(code,letterkeys.validcode)
     //If it matches and the user has enough points, display a message saying the code is valid and set its corresponding flag to true
-    if (codeindex != -1 && points == letterkeys.requiredpoints[codeindex] && letterkeys.flags[codeindex] == false){
+    if (codeindex != -1 && points >= letterkeys.requiredpoints[codeindex] && letterkeys.flags[codeindex] == false){
         $(".screen").html("<p>"+letterkeys.message[codeindex]+"</p>");
         letterkeys.flags[codeindex] = true;
     }
