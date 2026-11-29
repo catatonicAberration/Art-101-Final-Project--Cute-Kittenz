@@ -272,11 +272,13 @@ body {
 
 .useable-phone{
   background-color:#332b35;
-  height: 300px;
+  height: 325px;
   width: 200px;
   position: absolute;
   bottom: 100px;
   right: 100px;
+  border-bottom: solid 10px #070507;
+  border-right: solid 10px #1f161f;
 }
 .screen{
   background-color: mintcream;
@@ -289,6 +291,7 @@ body {
   width: 170px;
   font-weight: bold;
   font-size: large;
+  box-shadow: inset #070507 3px 3px;
 }
 .screen p{
   top: 15px;
@@ -304,28 +307,35 @@ body {
   background-color: green;
   width: 40px;
   height: 45px;
+  box-shadow: rgb(0, 75, 0) 2px 2px;
 }
 .phone-icon:nth-of-type(2){
   background-color: red;
   width: 40px;
   height: 45px;
+  box-shadow: rgb(104, 0, 0) 2px 2px;
 }
 
+.nav-right,
 .nav-left{
   width:35px;
   height: 45px;
-}
-.nav-right{
-  width:35px;
-  height: 45px;
+  box-shadow: #a09ea0 2px 2px;
+  font-size: 30px
 }
 
 .btn{
-  height: 40px;
+  height: 50px;
+  font-size: 0.8em;
+  width: 50px;
+  line-height:13px;
+  font-weight: bold;
+  box-shadow: #a09ea0 2px 2px;
 }
 
 .keys1, 
-.keys2{
+.keys2,
+.keys3{
   display:flex;
   justify-self: center;
   position: absolute;
@@ -336,5 +346,8 @@ body {
   top: 160px;
 }
 .keys2{
-  top: 200px;
+  top: 210px;
+}
+.keys3{
+  top: 260px;
 }

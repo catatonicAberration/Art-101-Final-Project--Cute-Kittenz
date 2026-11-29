@@ -125,40 +125,52 @@ updateKeyVisibility();
 
 // phone code
 let letterkeys = {
-    key: [
-        "key2",
-        "key3",
-        "key4",
-        "key5",
-        "key6",
-        "key7",
-        "key8",
-        "key9"
-    ],
+  key: [
+    "key1",
+    "key2",
+    "key3",
+    "key4",
+    "key5",
+    "key6",
+    "key7",
+    "key8",
+    "key9"
+  ],
 
-    letter: [
-        ["A","B","C"],
-        ["D","E","F"],
-        ["G","H","I"],
-        ["J","K","L"],
-        ["M","N","O"],
-        ["P","Q","R","S"],
-        ["T","U","V"],
-        ["W","X","Y","Z"],       
-    ],
+  letter: [
+    ["_"],
+    ["A","B","C"],
+    ["D","E","F"],
+    ["G","H","I"],
+    ["J","K","L"],
+    ["M","N","O"],
+    ["P","Q","R","S"],
+    ["T","U","V"],
+    ["W","X","Y","Z"],       
+  ],
 
-    //elements tied to passwords
-    validcode: [
-        "TEST"
-    ],
+  //elements tied to passwords
+  validcode: [
+    "TEST",
+    "GATO"
+  ],
 
-    requiredpoints: [
-        0
-    ],
+  requiredpoints: [
+    0,
+    4
+  ],
 
-    flags: [
-        false
-    ]
+  flags: [
+    false,
+    false
+  ],
+
+  message: [
+    "Wow! You found the test code! :3",
+    "YOU WIN!"
+  ]
+  
+
 };
 
 //takes a variable and compares them with various elements in a single array to find a match
@@ -182,7 +194,7 @@ let space = ["_","_","_","_"];
 let currentspace = 0;
 let keycount = 0;
 let keyid ="";
-let points = 0;
+let points = 4;
 
 $(".screen").html("<p>#" + "-" + space[1] + "-" + space[2] + "-" + space[3] + "</p>");
 
@@ -194,7 +206,7 @@ $(".btn").click(function(){
         keyid = this.id;
         keycount = 0;
         //Changes the active key and inputs its first letter into the active space slot
-        keyselect = arrayCheck(this.id,letterkeys.key);
+        keyselect = arrayCheck(keyid,letterkeys.key);
         space[currentspace] = letterkeys.letter[keyselect][keycount];
     }
     //If the key being clicked has been clicked immediately before, it cycles through the active letter
@@ -277,8 +289,8 @@ $(".phone-icon:nth-of-type(1)").click(function(){
     let code = space[0] + space[1] + space[2] + space[3];
     let codeindex = arrayCheck(code,letterkeys.validcode)
     //If it matches and the user has enough points, display a message saying the code is valid and set its corresponding flag to true
-    if (codeindex != -1 && points == letterkeys.requiredpoints[codeindex]){
-        $(".screen").html("<p>CODE VALID</p>");
+    if (codeindex != -1 && points == letterkeys.requiredpoints[codeindex] && letterkeys.flags[codeindex] == false){
+        $(".screen").html("<p>"+letterkeys.message[codeindex]+"</p>");
         letterkeys.flags[codeindex] = true;
     }
     //If not, display a message saying the code is invalid
