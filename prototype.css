@@ -353,7 +353,7 @@ body {
 
 .useable-phone{
   background-color:#332b35;
-  height: 325px;
+  height: 330px;
   width: 200px;
   position: absolute;
   z-index: 10;
@@ -361,10 +361,12 @@ body {
   right: 100px;
   border-bottom: solid 10px #070507;
   border-right: solid 10px #1f161f;
+  justify-content: center;
 }
 .screen{
   background-color: mintcream;
   justify-content: center;
+  justify-self: center;
   display: flex;
   position: absolute;
   justify-self: center;
