@@ -136,6 +136,11 @@ body {
   display: none;
 }
 
+.key.is-given {
+  visibility: hidden;
+  pointer-events: none;
+}
+
   /* Key Drawing */
 .key-ring {
   position: absolute;
@@ -305,10 +310,37 @@ body {
   transition: transform 220ms ease-out;
 }
 
+.cat-thought {
+  position: absolute;
+  z-index: 4;
+  left: 28%;
+  bottom: 100%;
+  width: 48px;
+  height: 47px;
+  text-align: center;
+  color: #ff00f2;
+  font-family: "Silkscreen", monospace;
+  font-size: 26px;
+  visibility: hidden;
+}
+
+.cat-thought::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("images/TextBubble.png") center / 100% 100% no-repeat;
+  transform: rotate(-45deg);
+}
+
 .couch:hover .cat-arm,
 .couch:focus-within .cat-arm,
 .couch.is-key-hovered .cat-arm {
   transform: scaleY(1);
+}
+
+.couch.has-revealed-o .cat-thought {
+  visibility: visible;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -324,6 +356,7 @@ body {
   height: 325px;
   width: 200px;
   position: absolute;
+  z-index: 10;
   bottom: 100px;
   right: 100px;
   border-bottom: solid 10px #070507;

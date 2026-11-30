@@ -4,6 +4,8 @@ const key = document.querySelector(".key");
 const letterG = document.querySelector(".letter-g");
 const door = document.querySelector(".door");
 const couch = document.querySelector(".couch");
+const catArm = document.querySelector(".cat-arm");
+const catThought = document.querySelector(".cat-thought");
 
 const KEY_GRAVITY = 1400;
 const MAX_GRAVITY_STEP = 0.032;
@@ -85,8 +87,11 @@ function placeKeyBehindPainting() {
 // Reuse this check for other drop targets, such as the cat's hand for the ring. 
 // trying to help make this more readable for future me and teammates
 function isElementCenterInsideTarget(element, target) {
+  return isElementCenterInsideBounds(element, target.getBoundingClientRect());
+}
+
+function isElementCenterInsideBounds(element, targetBounds) {
   const elementBounds = element.getBoundingClientRect();
-  const targetBounds = target.getBoundingClientRect();
   const centerX = elementBounds.left + elementBounds.width / 2;
   const centerY = elementBounds.top + elementBounds.height / 2;
 
@@ -96,10 +101,32 @@ function isElementCenterInsideTarget(element, target) {
     && centerY <= targetBounds.bottom;
 }
 
+function getCatArmBounds() {
+  const couchBounds = couch.getBoundingClientRect();
+  const left = couchBounds.left + catArm.offsetLeft;
+  const top = couchBounds.top + catArm.offsetTop;
+
+  return {
+    left,
+    top,
+    right: left + catArm.offsetWidth,
+    bottom: top + catArm.offsetHeight,
+  };
+}
+
 function updateCatArmHover() {
   const draggingOverCouch = key.classList.contains("is-dragging")
-    && isElementCenterInsideTarget(key, couch);
+    && (isElementCenterInsideTarget(key, couch)
+      || isElementCenterInsideBounds(key, getCatArmBounds()));
   couch.classList.toggle("is-key-hovered", draggingOverCouch);
+}
+
+function giveRingToCat() {
+  key.classList.add("is-given");
+  key.setAttribute("aria-hidden", "true");
+  couch.classList.remove("is-key-hovered");
+  couch.classList.add("has-revealed-o");
+  catThought.setAttribute("aria-hidden", "false");
 }
 
 function openDoorWithKey() {
@@ -109,7 +136,7 @@ function openDoorWithKey() {
   door.setAttribute("aria-label", "Open door showing a brick wall with the letter T");
 }
 
-// Change keys state to detached and start gravity when the key is dragged. This is called on pointerdown.
+// Change keys state to detached for the G hook and start gravity when the key is dragged/clicked. This is called on pointerdown.
 function startKeyDrag(event) {
   if (!key.classList.contains("is-revealed")) return;
 
@@ -124,7 +151,7 @@ function startKeyDrag(event) {
     physicsFrame = 0;
   }
   keyVelocityY = 0;
-  key.classList.add("is-dragging");
+  key.classList.add("is-dragging"); // deactives gravity and allows for dragging
   key.setPointerCapture(event.pointerId);
   updateCatArmHover();
 }
@@ -144,8 +171,15 @@ function moveKey(event) {
 function finishKeyDrag() {
   if (!key.classList.contains("is-dragging")) return;
 
+  const ringDroppedOnCat = key.classList.contains("is-used")
+    && isElementCenterInsideBounds(key, getCatArmBounds());
   key.classList.remove("is-dragging");
   updateCatArmHover();
+  if (ringDroppedOnCat) {
+    giveRingToCat();
+    return;
+  }
+
   if (isElementCenterInsideTarget(key, door)){
     openDoorWithKey();
   }
