@@ -24,5 +24,6 @@ A small, single-room escape-room game built with HTML, CSS, and JavaScript.
 
 ## Asset credits
 
-- [Kenney Emotes Pack](https://kenney.nl/assets/emotes-pack) — text bubble asset
-- [Kenney Cursor Pixel Pack](https://kenney.nl/assets/cursor-pixel-pack) — cursor asset
+- Kenney Emotes Pack(https://kenney.nl/assets/emotes-pack) — text bubble asset
+- Kenney Cursor Pixel Pack(https://kenney.nl/assets/cursor-pixel-pack) — cursor asset
+- CSS Flip Phone(https://codepen.io/jmpost/pen/JjBGgvx) - Phone Code for reference to help create our phone
