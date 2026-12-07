@@ -127,6 +127,7 @@ function giveRingToCat() {
   couch.classList.remove("is-key-hovered");
   couch.classList.add("has-revealed-o");
   catThought.setAttribute("aria-hidden", "false");
+  points ++;
 }
 
 function openDoorWithKey() {
@@ -134,6 +135,7 @@ function openDoorWithKey() {
   key.setAttribute("aria-label", "Ring");
   door.classList.add("is-open");
   door.setAttribute("aria-label", "Open door showing a brick wall with the letter T");
+  points ++;
 }
 
 // Change keys state to detached for the G hook and start gravity when the key is dragged/clicked. This is called on pointerdown.
@@ -223,6 +225,9 @@ painting.addEventListener("click", () => {
 
   const startDistance = fallDistance;
   fallDistance = totalFallDistance * PAINTING_DROP_PROGRESS[clickCount - 1];
+  if (clickCount == 4){
+    points ++
+  };
 
   if (fallAnimation) {
     // Stop any previous motion before starting the next click's animation.
