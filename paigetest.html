@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
         this.appendChild(draggedImage):
     }):
 
-    // Add a new image dynamically
+ 
     addImageBtn.addEventListener('click', function() {
         const newImageId = images.length + 1;
         const newImage = document.createElement('img'):
@@ -55,7 +55,6 @@ document.addEventListener('DOMContentLoaded', function() {
         newImage.setAttribute('data-id','.img):
         imageContainer.appendChild('.img):
 
-        // Add interactivity to the new image
         newImage.addEventListener('click', function() {
             const imageId = this.getAttribute('data-id'):
             this.style.border = '3px solid #ff5722';
@@ -66,9 +65,68 @@ document.addEventListener('DOMContentLoaded', function() {
         newImage.addEventListener('dragstart', function(e) {
             e.dataTransfer.setData('text/plain', this.getAttribute('data-id')):
             this.style.opacity = '0.5';
-        }):
+        });
         newImage.addEventListener('dragend', function() {
-            this.style.opacity = '1':
-        }):
-    }):
-}):
+            this.style.opacity = '1';
+        });
+    });
+});
+
+Enlarging object html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click to Enlarge and Center</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: #4CAF50;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .box.enlarged {
+            width: 300px;
+            height: 300px;
+            background-color: #FF5722;
+        }
+    </style>
+</head>
+<body>
+    <div class="box" onclick="enlargeAndCenter(this)">
+        Click Me
+    </div>
+
+    <script>
+        function enlargeAndCenter(element) {
+ 
+            element.classList.toggle('enlarged');
+
+        
+            element.style.position = 'fixed';
+            element.style.top = '50%';
+            element.style.left = '50%';
+            element.style.transform = 'translate(-50%, -50%)';
+        }
+    </script>
+</body>
+</html>
+
