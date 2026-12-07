@@ -1,0 +1,41 @@
+#Img and an effect when you hover over it
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 20px;
+}
+
+.interactive-image {
+    margin: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, border 0.2s;
+    border: 2px solid transparent;
+}
+
+.interactive-image:hover {
+    transform: scale(1.05);
+    border: 2px solid #4CAF50;
+}
+
+#imageContainer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+#addImageBtn {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#addImageBtn:hover {
+    background-color: #45a049;
+}
+

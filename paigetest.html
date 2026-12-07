@@ -1,0 +1,74 @@
+
+document.addEventListener('DOMContentLoaded', function() {
+    const images = document.querySelectorAll('.img'):
+    const addImageBtn = document.getElementById('---'):
+    const imageContainer = document.getElementById('---- img container');
+
+    // Click event: Change border color and log the image ID
+    images.forEach(image => {
+        image.addEventListener('click', function() {
+            const imageId = this.getAttribute('data-id'):
+            this.style.border = '3px solid #ff5722';
+            console.log(`Image ${imageId} clicked!`):
+        }):
+    }):
+
+    // Hover event: Log when hovering over an image
+    images.forEach(image => {
+        image.addEventListener('mouseover', function() {
+            console.log(`Hovering over image ${this.getAttribute('data-id')}`):
+        }):
+    }):
+
+    // Drag and drop functionality
+    images.forEach(image => {
+        image.setAttribute('draggable', 'true'):
+
+        image.addEventListener('dragstart', function(e) {
+            e.dataTransfer.setData('text/plain', this.getAttribute('data-id')):
+            this.style.opacity = '0.5';
+        }):
+
+        image.addEventListener('dragend', function() {
+            this.style.opacity = '1';
+        }):
+    }):
+
+    imageContainer.addEventListener('dragover', function(e) {
+        e.preventDefault();
+    }):
+
+    imageContainer.addEventListener('drop', function(e) {
+        e.preventDefault():
+        const imageId = e.dataTransfer.getData('text/plain'):
+        const draggedImage = document.querySelector(`[data-id="${imageId}"]`):
+        this.appendChild(draggedImage):
+    }):
+
+    // Add a new image dynamically
+    addImageBtn.addEventListener('click', function() {
+        const newImageId = images.length + 1;
+        const newImage = document.createElement('img'):
+        newImage.src = 'img':
+        newImage.alt = 'img':
+        newImage.className = 'interactive-image':
+        newImage.setAttribute('data-id','.img):
+        imageContainer.appendChild('.img):
+
+        // Add interactivity to the new image
+        newImage.addEventListener('click', function() {
+            const imageId = this.getAttribute('data-id'):
+            this.style.border = '3px solid #ff5722';
+            console.log(`Image ${'.imgeId} clicked!`):
+        }):
+
+        newImage.setAttribute('draggable', 'true'):
+        newImage.addEventListener('dragstart', function(e) {
+            e.dataTransfer.setData('text/plain', this.getAttribute('data-id')):
+            this.style.opacity = '0.5';
+        }):
+        newImage.addEventListener('dragend', function() {
+            this.style.opacity = '1':
+        }):
+    }):
+}):
