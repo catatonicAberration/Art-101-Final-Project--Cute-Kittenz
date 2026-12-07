@@ -3,9 +3,35 @@
   box-sizing: border-box;
 }
 
+/*flip phone font
+<uniquifier>: Use a unique and descriptive class name*/
+.geist-pixel {
+  font-family: "Geist Pixel", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+  "ELSH" 0;
+}
+
+/*flavor text*/
+.silkscreen-regular {
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.silkscreen-bold {
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
 /* Let the page fill the viewport with no default browser spacing. */
 html,
 body {
+  background-image: url("images/Background.png");
+  background-repeat: repeat;
   width: 100%;
   height: 100%;
   margin: 0;
@@ -15,7 +41,6 @@ body {
   /* Center the artwork box horizontally and vertically. */
   display: grid;
   place-items: center;
-  background: #f7eee8;
   /* Use a crosshair outside the artwork box. */
   cursor: crosshair;
 }
@@ -31,17 +56,23 @@ body {
 
 .middle-box {
   /* Make the artwork area half the viewport in each direction. */
-  width: 50vw;
-  height: 50vh;
+  /*width: 50vw;
+  height: 50vh;*/
+  width: 800px;
+  height: 450px;
+
   /* Center the painting inside the box. */
   display: grid;
   place-items: center;
   /* Keep the painting inside the box if it moves beyond its edges. */
   overflow: hidden;
+  position: relative;
   border: 2px solid #6b4236;
-  background: #418acb;
+  /*background: #418acb;*/
+  background-image: url("images/room.png");
+  background-size: contain;
   /* Show the custom cursor while inside the box. */
-  cursor: url("tile_0168.png") 1 0, default;
+  cursor: url("images/tile_0168.png") 1 0, default;
 }
 
 .painting img {
@@ -49,4 +80,358 @@ body {
   display: block;
   width: 50px;
   height: 100px;
+}
+
+.painting {
+  /* Raise the starting point; the click animation still measures the remaining fall. */
+  position: relative;
+  z-index: 1;
+  top: clamp(-110px, calc(-5vh - 50px), -80px);
+}
+
+.letter-g {
+  position: absolute;
+  z-index: 0;
+  width: 40px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: #6b4236;
+  font-family: "Silkscreen", monospace;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 1px 1px #f3b746;
+  pointer-events: none;
+}
+
+.key {
+  position: absolute;
+  z-index: 0;
+  left: calc(50% - 16px);
+  top: calc(50% - 22px + clamp(-110px, calc(-5vh - 50px), -80px));
+  width: 32px;
+  height: 15px;
+  cursor: grab;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.key.is-revealed {
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.key.is-dragging {
+  z-index: 3;
+  cursor: grabbing;
+}
+
+.key.is-used {
+  z-index: 2;
+}
+
+.key.is-used .key-shaft,
+.key.is-used .key-tooth {
+  display: none;
+}
+
+.key.is-given {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+  /* Key Drawing */
+.key-ring {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 13px;
+  height: 13px;
+  border: 4px solid #f3b746;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #6b4236;
+}
+
+.key-shaft {
+  position: absolute;
+  left: 12px;
+  top: 5px;
+  width: 19px;
+  height: 5px;
+  border: 1px solid #6b4236;
+  background: #f3b746;
+}
+
+.key-tooth {
+  position: absolute;
+  left: 24px;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-right: 1px solid #6b4236;
+  border-bottom: 1px solid #6b4236;
+  background: #f3b746;
+}
+
+.door {
+  position: absolute;
+  z-index: 1;
+  bottom: 40px;
+  right: 0;
+  width: 112px;
+  height: 190px;
+}
+
+/*dooway and door frame */
+.doorway {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 3px solid #6b4236;
+  background: url("images/red-brick-wall.jpg") center / cover no-repeat;
+}
+
+.door-letter {
+  position: absolute;
+  top: 50%;
+  left: 40%;
+  color: #f3b746;
+  font-family: "Silkscreen", monospace;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 2px 2px #6b4236;
+  transform: translate(-50%, -50%);
+  visibility: hidden;
+}
+
+.door.is-open .door-letter {
+  visibility: visible;
+}
+
+.door-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 6px solid #6b4236;
+  background: transparent;
+}
+
+.door-panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #6b4236;
+  background: #a9604d;
+  transform-origin: right center;
+  transition: transform 450ms ease;
+}
+
+.door-knob {
+  position: absolute;
+  left: 10%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: 1px solid #6b4236;
+  border-radius: 50%;
+  background: #f3b746;
+}
+
+.door.is-open .door-panel {
+  transform: perspective(300px) rotateY(75deg);
+}
+
+/* Couch and the cat's arm sit in the lower-left corner of the artwork. */
+.couch {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: clamp(150px, 24vw, 250px);
+  height: clamp(90px, 15vw, 140px);
+  z-index: 1;
+  isolation: isolate;
+  cursor: url("images/tile_0168.png") 1 0, pointer;
+}
+
+.couch-back,
+.couch-seat,
+.couch-base {
+  position: absolute;
+  border: 2px solid #6b4236;
+}
+.cat-arm {
+  position: absolute;
+}
+
+.couch-back {
+  z-index: 1;
+  left: 12%;
+  bottom: 28%;
+  width: 76%;
+  height: 60%;
+  border-radius: 15px 15px 4px 4px;
+  background: #b95e67;
+}
+
+.couch-seat {
+  z-index: 2;
+  left: 5%;
+  bottom: 17%;
+  width: 90%;
+  height: 31%;
+  border-radius: 8px;
+  background: #d7797d;
+}
+
+.couch-base {
+  z-index: 2;
+  left: 10%;
+  bottom: 4%;
+  width: 80%;
+  height: 16%;
+  border-radius: 2px 2px 5px 5px;
+  background: #89464f;
+}
+
+.cat-arm {
+  z-index: 0;
+  left: 48%;
+  bottom: 34%;
+  width: 25%;
+  height: 85%;
+  /*border-radius: 18px 18px 7px 7px;
+  background: #f4e5ce;*/
+  background-image: url("images/pawb.png");
+  background-size: contain;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 220ms ease-out;
+}
+
+.cat-thought {
+  position: absolute;
+  z-index: 4;
+  left: 28%;
+  bottom: 100%;
+  width: 48px;
+  height: 47px;
+  text-align: center;
+  color: #ff00f2;
+  font-family: "Silkscreen", monospace;
+  font-size: 26px;
+  visibility: hidden;
+}
+
+.cat-thought::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("images/TextBubble.png") center / 100% 100% no-repeat;
+  transform: rotate(-45deg);
+}
+
+.couch:hover .cat-arm,
+.couch:focus-within .cat-arm,
+.couch.is-key-hovered .cat-arm {
+  transform: scaleY(1);
+}
+
+.couch.has-revealed-o .cat-thought {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-arm {
+    transition: none;
+  }
+}
+
+/* phone? */
+
+.useable-phone{
+  background-color:#332b35;
+  height: 330px;
+  width: 200px;
+  position: absolute;
+  z-index: 10;
+  bottom: 100px;
+  right: 100px;
+  border-bottom: solid 10px #070507;
+  border-right: solid 10px #1f161f;
+  justify-content: center;
+}
+.screen{
+  background-color: mintcream;
+  justify-content: center;
+  justify-self: center;
+  display: flex;
+  position: absolute;
+  justify-self: center;
+  top: 10px;
+  height: 90px;
+  width: 170px;
+  font-weight: bold;
+  font-size: large;
+  box-shadow: inset #070507 3px 3px;
+}
+.screen p{
+  top: 15px;
+  position:absolute;
+}
+.navpad{
+  display: flex;
+  justify-self: center;
+  position:absolute;
+  top: 110px;
+}
+.phone-icon:nth-of-type(1){
+  background-color: green;
+  width: 40px;
+  height: 45px;
+  box-shadow: rgb(0, 75, 0) 2px 2px;
+}
+.phone-icon:nth-of-type(2){
+  background-color: red;
+  width: 40px;
+  height: 45px;
+  box-shadow: rgb(104, 0, 0) 2px 2px;
+}
+
+.nav-right,
+.nav-left{
+  width:35px;
+  height: 45px;
+  box-shadow: #a09ea0 2px 2px;
+  font-size: 30px
+}
+
+.btn{
+  height: 50px;
+  font-size: 0.8em;
+  width: 50px;
+  line-height:13px;
+  font-weight: bold;
+  box-shadow: #a09ea0 2px 2px;
+}
+
+.keys1, 
+.keys2,
+.keys3{
+  display:flex;
+  justify-self: center;
+  position: absolute;
+  margin-left: 5px;
+  margin-right: 5px;
+}
+.keys1{
+  top: 160px;
+}
+.keys2{
+  top: 210px;
+}
+.keys3{
+  top: 260px;
 }
