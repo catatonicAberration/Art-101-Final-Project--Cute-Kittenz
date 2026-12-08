@@ -6,7 +6,8 @@ const door = document.querySelector(".door");
 const couch = document.querySelector(".couch");
 const catArm = document.querySelector(".cat-arm");
 const catThought = document.querySelector(".cat-thought");
-
+const book = document.querySelector(".book")
+const openbook= document.querySelector(".openbook")
 
 const KEY_GRAVITY = 1400;
 const MAX_GRAVITY_STEP = 0.032;
@@ -16,6 +17,7 @@ let keyDragOffsetY = 0;
 let keyVelocityY = 0;
 let lastPhysicsTime = 0;
 let physicsFrame = 0;
+let givesPoint = true;
 
 // --- Key Code ---
 
@@ -261,6 +263,21 @@ painting.addEventListener("click", () => {
   fallAnimation.addEventListener("finish", updateKeyVisibility, { once: true });
 });
 
+book.addEventListener('click', function(){
+  $(".openbook").css("display","block");
+
+  if (givesPoint == true) {
+    points ++;
+    givesPoint=false;
+  }
+  else {
+  }
+ console.log(points);
+});
+
+openbook.addEventListener('click', function(){
+  $(".openbook").css("display","none");
+});
 
 //--------------
 

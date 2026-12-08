@@ -379,6 +379,16 @@ body {
   transition: 200ms;
 }
 
+.openbook {
+  position: absolute;
+  top: 35%;
+  left: 35%;
+  height: 150px;
+  width: 200px;
+  display: none;
+  z-index: 5
+}
+
 /* phone */
 
 .useable-phone{
