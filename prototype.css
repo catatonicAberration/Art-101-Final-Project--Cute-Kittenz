@@ -465,3 +465,20 @@ body {
 .keys3{
   top: 260px;
 }
+
+@keyframes appear{
+  0%{
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(70);
+  }
+}
+
+.winimg{
+  position: absolute;
+  justify-self: center;
+  top: 5%;
+  z-index: 5;
+  width: 50%;
+}

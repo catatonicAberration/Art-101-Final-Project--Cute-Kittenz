@@ -299,22 +299,26 @@ let letterkeys = {
   //elements tied to passwords
   validcode: [
     "TEST",
-    "GATO"
+    "GATO",
+    "HELP"
   ],
 
   requiredpoints: [
     0,
-    4
+    4,
+    0
   ],
 
   flags: [
+    false,
     false,
     false
   ],
 
   message: [
     "Wow! You found the test code! :3",
-    "YOU'RE FREE!"
+    "YOU'RE FREE!",
+    "No :3"
   ]
   
 
@@ -342,6 +346,8 @@ let currentspace = 0;
 let keycount = 0;
 let keyid ="";
 let points = 0;
+
+$(".winimg").hide();
 
 $(".screen").html("<p>#" + "-" + space[1] + "-" + space[2] + "-" + space[3] + "</p>");
 
@@ -439,9 +445,17 @@ $(".phone-icon:nth-of-type(1)").click(function(){
   if (codeindex != -1 && points >= letterkeys.requiredpoints[codeindex] && letterkeys.flags[codeindex] == false){
     $(".screen").html("<p>"+letterkeys.message[codeindex]+"</p>");
     letterkeys.flags[codeindex] = true;
+    if (codeindex == 1){
+      $(".winimg").show();
+      $(".winimg").css("animation-name", "appear");
+      $(".winimg").css("animation-duration", "1000s");
+    }
   }
   else if(points < letterkeys.requiredpoints[codeindex]){
     $(".screen").html("<p>Aren't you forgetting something?</p>");
+  }
+  else if(letterkeys.flags[codeindex] == true){
+    $(".screen").html("<p>You tried that already.</p>");
   }
   //If not, display a message saying the code is invalid
   else {
