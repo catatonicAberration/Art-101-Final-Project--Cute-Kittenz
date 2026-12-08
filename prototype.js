@@ -7,6 +7,7 @@ const couch = document.querySelector(".couch");
 const catArm = document.querySelector(".cat-arm");
 const catThought = document.querySelector(".cat-thought");
 
+
 const KEY_GRAVITY = 1400;
 const MAX_GRAVITY_STEP = 0.032;
 const PAINTING_DROP_PROGRESS = [0.05, 0.1, 0.15, 1];
@@ -259,6 +260,7 @@ painting.addEventListener("click", () => {
   fallAnimation = painting.animate(keyframes, { duration, easing: "ease-in-out", fill: "both" });
   fallAnimation.addEventListener("finish", updateKeyVisibility, { once: true });
 });
+
 
 //--------------
 

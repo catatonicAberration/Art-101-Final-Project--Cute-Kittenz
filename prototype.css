@@ -349,7 +349,37 @@ body {
   }
 }
 
-/* phone? */
+.bookshelf {
+  position: absolute; 
+  right: 35%;
+  bottom: 14%; 
+  height: 220px;
+  width: 100px;
+}
+
+.book {
+  position: absolute;
+  left: 104%;
+  top: 52%;
+}
+
+.book:hover {
+  transform: scale(1.05);
+  transition: 200ms;
+}
+
+.vase {
+  position: absolute;
+  top: -11%;
+  left: 40%;
+}
+
+.vase:hover {
+  transform: scale(1.05);
+  transition: 200ms;
+}
+
+/* phone */
 
 .useable-phone{
   background-color:#332b35;
