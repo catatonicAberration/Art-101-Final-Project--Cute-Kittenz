@@ -37,6 +37,29 @@ body {
   margin: 0;
 }
 
+.heading {
+  position: relative;
+}
+
+#top-text {
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 50px;
+  color:#2c1e41
+}
+
+#bottom-text {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 50px;
+  color:#bab9eb
+}
+
 body {
   /* Center the artwork box horizontally and vertically. */
   display: grid;
@@ -374,11 +397,6 @@ body {
   left: 40%;
 }
 
-.vase:hover {
-  transform: scale(1.05);
-  transition: 200ms;
-}
-
 .openbook {
   position: absolute;
   top: 35%;
@@ -387,6 +405,15 @@ body {
   width: 200px;
   display: none;
   z-index: 5
+}
+
+.phoneitem {
+  position: absolute;
+  z-index: 0;
+  transform: rotate(90deg);
+  left: 110%;
+  top: 6%;
+  display: none;
 }
 
 /* phone */
@@ -402,6 +429,7 @@ body {
   border-bottom: solid 10px #070507;
   border-right: solid 10px #1f161f;
   justify-content: center;
+  display: none;
 }
 .screen{
   background-color: mintcream;

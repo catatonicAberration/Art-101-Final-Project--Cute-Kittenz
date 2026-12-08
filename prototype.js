@@ -8,6 +8,8 @@ const catArm = document.querySelector(".cat-arm");
 const catThought = document.querySelector(".cat-thought");
 const book = document.querySelector(".book")
 const openbook= document.querySelector(".openbook")
+const vase = document.querySelector(".vase")
+const phoneItem = document.querySelector(".phoneitem")
 
 const KEY_GRAVITY = 1400;
 const MAX_GRAVITY_STEP = 0.032;
@@ -263,9 +265,10 @@ painting.addEventListener("click", () => {
   fallAnimation.addEventListener("finish", updateKeyVisibility, { once: true });
 });
 
+//book hint image appear and disappear fucntions
 book.addEventListener('click', function(){
   $(".openbook").css("display","block");
-
+  //code that makes sure a point is given only the first time the book is clicked
   if (givesPoint == true) {
     points ++;
     givesPoint=false;
@@ -275,10 +278,31 @@ book.addEventListener('click', function(){
  console.log(points);
 });
 
+//this closes the book when the "open" image on screen is clicked
 openbook.addEventListener('click', function(){
   $(".openbook").css("display","none");
 });
 
+//vase tips over with a click 
+vase.addEventListener('click', function(){
+  //vase animation
+  vase.style.transform = 'rotate(90deg)';
+  vase.style.top = '-5%'
+  vase.style.left = '60%'
+  vase.style.transition = "all 350ms";
+});
+
+//this checks if the vase has finished tipping over in order to reveal the phone item
+vase.addEventListener("transitionend", function(){
+  $(".phoneitem").css("display", "block");
+  phoneItem.style.left = '125%';
+});
+
+//this code lets you "pick up" the phone from the environment
+phoneItem.addEventListener('click', function(){
+  $(".phoneitem").css("display", "none");
+  $(".useable-phone").css("display", "block");
+});
 //--------------
 
 
