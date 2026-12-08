@@ -349,7 +349,37 @@ body {
   }
 }
 
-/* phone? */
+.bookshelf {
+  position: absolute; 
+  right: 35%;
+  bottom: 14%; 
+  height: 220px;
+  width: 100px;
+}
+
+.book {
+  position: absolute;
+  left: 104%;
+  top: 52%;
+}
+
+.book:hover {
+  transform: scale(1.05);
+  transition: 200ms;
+}
+
+.vase {
+  position: absolute;
+  top: -11%;
+  left: 40%;
+}
+
+.vase:hover {
+  transform: scale(1.05);
+  transition: 200ms;
+}
+
+/* phone */
 
 .useable-phone{
   background-color:#332b35;
@@ -434,4 +464,21 @@ body {
 }
 .keys3{
   top: 260px;
+}
+
+@keyframes appear{
+  0%{
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(70);
+  }
+}
+
+.winimg{
+  position: absolute;
+  justify-self: center;
+  top: 5%;
+  z-index: 5;
+  width: 50%;
 }
